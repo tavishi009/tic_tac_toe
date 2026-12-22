@@ -69,6 +69,9 @@ resetBtn.addEventListener("click", async () => {
   errorEl.textContent = "";
   try {
     render(await api("/api/reset", { method: "POST" }));
+    if (state.status === "in_progress") {
+      render(await api("/api/ai-move", { method: "POST" }));
+    }
   } catch (err) {
     errorEl.textContent = err.message;
   }

@@ -1,9 +1,7 @@
 from pathlib import Path
-
 from flask import Flask, jsonify, request
-
 from game import TicTacToe, InvalidMoveError
-
+from ai import choose_move
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
 # Flask will also serve our frontend files, so the page and the API
@@ -42,6 +40,13 @@ def reset():
     game.reset()
     return jsonify(game.to_dict())
 
+@app.post("/api/ai-move")
+def ai_move():
+    if game.status != "in_progress":
+        return jsonify(error="Game is already over."), 400
+    row, col = choose_move(game)
+    game.make_move(row, col)
+    return jsonify(game.to_dict())
 
 if __name__ == "__main__":
     app.run(debug=True)
