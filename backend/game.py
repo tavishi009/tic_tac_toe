@@ -5,8 +5,7 @@ SIZE = 3
 EMPTY = ""
 
 class InvalidMoveError(ValueError):
-    """Raised when a move breaks the rules of the game."""
-
+    pass
 
 class TicTacToe:
     def __init__(self):

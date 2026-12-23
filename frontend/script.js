@@ -3,7 +3,6 @@ const statusEl = document.getElementById("status");
 const errorEl = document.getElementById("error");
 const resetBtn = document.getElementById("reset");
 
-// One helper for all API calls: throws if the server says something went wrong.
 async function api(path, options = {}) {
   const res = await fetch(path, options);
   const data = await res.json();
@@ -45,7 +44,6 @@ async function loadState() {
   }
 }
 
-// Event delegation: one listener on the board instead of nine on the cells.
 boardEl.addEventListener("click", async (event) => {
   const cell = event.target.closest(".cell");
   if (!cell) return;
