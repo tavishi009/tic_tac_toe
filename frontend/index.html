@@ -9,6 +9,13 @@
 <body>
   <main class="game">
     <h1>Tic Tac Toe</h1>
+    <label class="mode">
+      Mode:
+      <select id="mode">
+        <option value="bot">Play vs Bot</option>
+        <option value="friend">Play a Friend</option>
+      </select>
+    </label>
     <p id="status" class="status" aria-live="polite">Loading...</p>
     <div id="board" class="board"></div>
     <p id="error" class="error" aria-live="assertive"></p>

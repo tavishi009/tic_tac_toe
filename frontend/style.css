@@ -48,3 +48,6 @@ body {
   color: #252424;
   cursor: pointer;
 }
+
+.mode { display: block; margin-bottom: 1rem; }
+.mode select { padding: 0.3rem 0.5rem; font-size: 1rem; color: #aaa7a7; background-color: #000000;}

@@ -2,6 +2,7 @@ const boardEl = document.getElementById("board");
 const statusEl = document.getElementById("status");
 const errorEl = document.getElementById("error");
 const resetBtn = document.getElementById("reset");
+const modeEl = document.getElementById("mode");
 
 async function api(path, options = {}) {
   const res = await fetch(path, options);
@@ -44,12 +45,21 @@ async function loadState() {
   }
 }
 
+async function newGame() {
+  errorEl.textContent = "";
+  try {
+    render(await api("/api/reset", { method: "POST" }));
+  } catch (err) {
+    errorEl.textContent = err.message;
+  }
+}
+
 boardEl.addEventListener("click", async (event) => {
   const cell = event.target.closest(".cell");
   if (!cell) return;
   errorEl.textContent = "";
   try {
-    const state = await api("/api/move", {
+    let state = await api("/api/move", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -58,21 +68,17 @@ boardEl.addEventListener("click", async (event) => {
       }),
     });
     render(state);
-  } catch (err) {
-    errorEl.textContent = err.message;
-  }
-});
 
-resetBtn.addEventListener("click", async () => {
-  errorEl.textContent = "";
-  try {
-    render(await api("/api/reset", { method: "POST" }));
-    if (state.status === "in_progress") {
-      render(await api("/api/ai-move", { method: "POST" }));
+    if (modeEl.value === "bot" && state.status === "in_progress") {
+      state = await api("/api/ai-move", { method: "POST" });
+      render(state);
     }
   } catch (err) {
     errorEl.textContent = err.message;
   }
 });
+
+resetBtn.addEventListener("click", newGame);
+modeEl.addEventListener("change", newGame);  
 
 loadState();
